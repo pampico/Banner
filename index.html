@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banner Pro Studio</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom animations & fine tuning */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .scrollbar-none::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-none {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#111124] text-[#f0f0f0] p-4 font-sans selection:bg-pink-500 selection:text-white flex flex-col items-center relative overflow-x-hidden">
+    
+    <!-- Background sparkles assets for decorative touch -->
+    <div class="absolute top-20 -left-10 opacity-[0.03] scale-[4] rotate-12 pointer-events-none text-white">
+        <i data-lucide="sparkles" class="w-20 h-20"></i>
+    </div>
+    <div class="absolute bottom-40 -right-10 opacity-[0.03] scale-[5] -rotate-12 pointer-events-none text-white">
+        <i data-lucide="rocket" class="w-20 h-20"></i>
+    </div>
+
+    <!-- Main Container (equivalent to React max-w-lg) -->
+    <div class="w-full max-w-lg flex flex-col flex-1 relative z-10 animate-fade-in" id="app-container">
+        
+        <!-- Header -->
+        <header class="flex items-center justify-between py-4 shrink-0">
+            <h1 class="text-xl font-black tracking-tight italic text-pink-500 font-display">
+                BANNER PRO
+            </h1>
+            <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10">
+                <i data-lucide="award" class="w-3 h-3 text-amber-500"></i>
+                <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest">PRO UNLOCKED</span>
+            </div>
+        </header>
+
+        <!-- Main Flow -->
+        <main class="flex-1 flex flex-col py-4 justify-center" id="main-content">
+            
+            <!-- STEP 1: PROMOTIONAL SHOWCASE / LANDING PAGE -->
+            <section id="step-1" class="space-y-8">
+                <!-- HERO AREA: Big Appeal and Value Prop -->
+                <div class="text-center space-y-4">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-400 text-[10px] font-extrabold uppercase tracking-widest animate-pulse">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-pink-500 animate-spin"></i>
+                        <span>Estúdio de Alta Conversão</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white uppercase italic tracking-tighter leading-tight font-display bg-gradient-to-r from-white via-gray-100 to-gray-400 bg-clip-text text-transparent">
+                        Banner Pro <span class="text-pink-500">IA</span>
+                    </h2>
+                    <p class="text-sm text-gray-300 font-medium max-w-md mx-auto leading-relaxed">
+                        Transforme ideias simples em anúncios de alta performance. Crie copys perfeitas, identidades visuais exclusivas e copie prompts de IA de altíssimo nível para faturar muito mais!
+                    </p>
+                </div>
+
+                <!-- HOW IT WORKS / KEY VALUE BENTO -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-md mx-auto">
+                    <div class="bg-[#121226]/60 border border-white/5 p-4 rounded-2xl flex flex-col items-center text-center space-y-1.5">
+                        <div class="w-8 h-8 rounded-full bg-pink-500/10 flex items-center justify-center text-pink-400 text-sm font-black text-center">1</div>
+                        <span class="text-[11px] font-black uppercase text-white tracking-wider">Selecione o Nicho</span>
+                        <span class="text-[9px] text-gray-400">Restaurantes, moda, estética, calçados e muito mais.</span>
+                    </div>
+                    <div class="bg-[#121226]/60 border border-white/5 p-4 rounded-2xl flex flex-col items-center text-center space-y-1.5">
+                        <div class="w-8 h-8 rounded-full bg-amber-500/10 flex items-center justify-center text-amber-400 text-sm font-black text-center">2</div>
+                        <span class="text-[11px] font-black uppercase text-white tracking-wider">Informe a Oferta</span>
+                        <span class="text-[9px] text-gray-400">Preço, promoção, descontos de queima de estoque e CTA.</span>
+                    </div>
+                    <div class="bg-[#121226]/60 border border-white/5 p-4 rounded-2xl flex flex-col items-center text-center space-y-1.5">
+                        <div class="w-8 h-8 rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-sm font-black text-center">3</div>
+                        <span class="text-[11px] font-black uppercase text-white tracking-wider">Copie para a IA</span>
+                        <span class="text-[9px] text-gray-400">Prompts prontos para criar imagens reais surpreendentes.</span>
+                    </div>
+                </div>
+
+                <!-- Primary CTA to proceed to design (SUPER BIG START BUTTON WITH EXTRA GLOW & SCALE EFFECTS) -->
+                <div class="pt-4 max-w-sm mx-auto">
+                    <button 
+                        onclick="goToStep(2)"
+                        class="w-full py-6 bg-gradient-to-r from-pink-500 via-rose-500 to-amber-500 text-black font-black rounded-[2.5rem] flex flex-col items-center justify-center gap-1 shadow-2xl shadow-pink-500/35 hover:shadow-rose-500/50 cursor-pointer border-t border-white/35 transition-all text-center uppercase tracking-widest hover:scale-[1.03] active:scale-[0.98] font-display"
+                    >
+                        <span class="flex items-center gap-2 text-sm sm:text-base tracking-widest font-black leading-none drop-shadow">
+                            COMEÇAR A CRIAR AGORA <i data-lucide="arrow-right" class="w-5 h-5 text-black animate-pulse"></i>
+                        </span>
+                        <span class="text-[8.5px] text-black/70 font-extrabold tracking-widest leading-none mt-0.5">
+                            100% Grátis • Crie Prompts Ilimitados
+                        </span>
+                    </button>
+                    <p class="text-[8.5px] text-center text-gray-500 font-black uppercase tracking-wider mt-3">
+                        Estúdio Inteligente Seguro • Use e Copie para qualquer IA
+                    </p>
+                </div>
+            </section>
+
+            <!-- STEP 2: NICHE & TEMPLATE -->
+            <section id="step-2" class="hidden space-y-6 animate-fade-in">
+                <div class="text-center space-y-2">
+                    <div class="flex items-center justify-center gap-2">
+                        <i data-lucide="palette" class="w-4 h-4 text-amber-500"></i>
+                        <h2 class="text-xl font-black text-amber-500 uppercase tracking-widest leading-none font-display">02. Estilo</h2>
+                    </div>
+                    <p class="text-xs text-gray-500 font-medium">Qual o nicho do seu banner?</p>
+                </div>
+
+                <!-- Niche Navigation Tabs (Horizontal Scrollable) -->
+                <div class="flex flex-wrap justify-center gap-2" id="niche-tabs">
+                    <!-- Loaded dynamically via JavaScript mapping -->
+                </div>
+
+                <!-- Template cards list -->
+                <div class="grid grid-cols-2 gap-3 max-h-[300px] overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-white/10" id="template-grid">
+                    <!-- Loaded dynamically based on active niche tab -->
+                </div>
+
+                <div class="flex gap-3 pt-4">
+                    <button onclick="goToStep(1)" class="flex-1 py-4 bg-white/5 font-black rounded-2xl text-[10px] uppercase tracking-widest hover:bg-white/10 transition-colors">Voltar</button>
+                    <button onclick="goToStep(3)" class="flex-[2] py-4 bg-amber-500 text-black font-black rounded-2xl flex items-center justify-center gap-2 text-[10px] uppercase tracking-widest hover:opacity-95 transition-opacity">
+                        Próximo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- STEP 3: DETAILS -->
+            <section id="step-3" class="hidden space-y-6 animate-fade-in">
+                <div class="text-center space-y-2">
+                    <div class="flex items-center justify-center gap-2">
+                        <i data-lucide="compass" class="w-4 h-4 text-emerald-500"></i>
+                        <h2 class="text-xl font-black text-emerald-500 uppercase tracking-widest leading-none font-display">03. Dados</h2>
+                    </div>
+                    <p class="text-xs text-gray-500 font-medium">Preencha as informações do banner</p>
+                </div>
+
+                <div class="space-y-4 max-h-[400px] overflow-y-auto px-1">
+                    <!-- Estabelecimento -->
+                    <div class="space-y-1.5 group">
+                        <label class="flex items-center gap-1.5 text-[10px] font-black text-gray-500 group-focus-within:text-pink-500 transition-colors uppercase tracking-[0.2em]">
+                            <i data-lucide="store" class="w-3 h-3"></i> Estabelecimento
+                        </label>
+                        <input 
+                            type="text" 
+                            id="input-tipo" 
+                            placeholder="Ex: Super Baratão"
+                            class="w-full bg-white/5 border border-white/5 rounded-xl px-4 py-3 outline-none focus:ring-1 focus:ring-pink-500 transition-all font-bold text-gray-200 text-xs"
+                        >
+                    </div>
+
+                    <!-- Produto -->
+                    <div class="space-y-1.5 group">
+                        <label class="flex items-center gap-1.5 text-[10px] font-black text-gray-500 group-focus-within:text-pink-500 transition-colors uppercase tracking-[0.2em]">
+                            <i data-lucide="tag" class="w-3 h-3"></i> Produto
+                        </label>
+                        <input 
+                            type="text" 
+                            id="input-produto" 
+                            placeholder="Ex: Arroz Tio João 5kg"
+                            class="w-full bg-white/5 border border-white/5 rounded-xl px-4 py-3 outline-none focus:ring-1 focus:ring-pink-500 transition-all font-bold text-gray-200 text-xs"
+                        >
+                    </div>
+
+                    <!-- Oferta -->
+                    <div class="space-y-1.5 group">
+                        <label class="flex items-center gap-1.5 text-[10px] font-black text-gray-500 group-focus-within:text-pink-500 transition-colors uppercase tracking-[0.2em]">
+                            <i data-lucide="wallet" class="w-3 h-3"></i> Oferta
+                        </label>
+                        <input 
+                            type="text" 
+                            id="input-oferta" 
+                            placeholder="Ex: Apenas R$ 24,90"
+                            class="w-full bg-white/5 border border-white/5 rounded-xl px-4 py-3 outline-none focus:ring-1 focus:ring-pink-500 transition-all font-bold text-gray-200 text-xs"
+                        >
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <!-- WhatsApp -->
+                        <div class="space-y-1.5 group">
+                            <label class="flex items-center gap-1.5 text-[10px] font-black text-gray-500 group-focus-within:text-pink-500 transition-colors uppercase tracking-[0.2em]">
+                                <i data-lucide="message-circle" class="w-3 h-3"></i> WhatsApp
+                            </label>
+                            <input 
+                                type="text" 
+                                id="input-whatsapp" 
+                                placeholder="Ex: (88) 99999-9999"
+                                class="w-full bg-white/5 border border-white/5 rounded-xl px-4 py-3 outline-none focus:ring-1 focus:ring-pink-500 transition-all font-bold text-gray-200 text-xs"
+                            >
+                        </div>
+                        
+                        <!-- Instagram -->
+                        <div class="space-y-1.5 group">
+                            <label class="flex items-center gap-1.5 text-[10px] font-black text-gray-500 group-focus-within:text-pink-500 transition-colors uppercase tracking-[0.2em]">
+                                <i data-lucide="instagram" class="w-3 h-3"></i> Instagram
+                            </label>
+                            <input 
+                                type="text" 
+                                id="input-instagram" 
+                                placeholder="Ex: @seunome"
+                                class="w-full bg-white/5 border border-white/5 rounded-xl px-4 py-3 outline-none focus:ring-1 focus:ring-pink-500 transition-all font-bold text-gray-200 text-xs"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Formato -->
+                    <div class="space-y-1 pt-1">
+                        <label class="flex items-center gap-1.5 text-[10px] font-black text-gray-500 uppercase tracking-widest">
+                            <i data-lucide="smartphone" class="w-3 h-3"></i> Formato da Arte
+                        </label>
+                        <select 
+                            id="input-formato"
+                            class="w-full bg-white/5 border border-white/5 rounded-xl px-4 py-3 outline-none focus:ring-1 focus:ring-pink-500 transition-all font-bold text-gray-200 text-xs appearance-none cursor-pointer"
+                        >
+                            <option value="9:16 (Stories)">9:16 - Stories</option>
+                            <option value="1:1">1:1 - Quadrado</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Sugestão / Texto Extra -->
+                    <div class="space-y-1 pt-1">
+                        <label class="flex items-center gap-1.5 text-[10px] font-black text-gray-500 uppercase tracking-widest">
+                            <i data-lucide="file-text" class="w-3 h-3"></i> Sugestão / Texto Extra
+                        </label>
+                        <textarea 
+                            id="input-extra" 
+                            placeholder="Ex: Válido até 15/04 • Leve 2 pague 1"
+                            class="w-full bg-white/5 border border-white/5 rounded-xl px-4 py-3 outline-none focus:ring-1 focus:ring-pink-500 transition-all font-bold text-gray-200 text-xs min-h-[80px] resize-none"
+                        ></textarea>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 pt-4">
+                    <button onclick="goToStep(2)" class="flex-1 py-4 bg-white/5 font-black rounded-2xl text-[10px] uppercase tracking-widest hover:bg-white/10 transition-colors">Voltar</button>
+                    <button onclick="gerarPrompt()" class="flex-[3] py-4 bg-pink-500 text-black font-black rounded-2xl flex items-center justify-center gap-2 text-[10px] uppercase tracking-widest shadow-lg shadow-pink-500/20 hover:opacity-95 transition-opacity">
+                        <i data-lucide="rocket" class="w-4 h-4"></i> Gerar Agora
+                    </button>
+                </div>
+            </section>
+
+            <!-- STEP 4: RESULT -->
+            <section id="step-4" class="hidden space-y-6 animate-fade-in">
+                <div class="bg-[#1d1d36] p-6 rounded-3xl border border-white/5 space-y-4 shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-white/5 pb-4">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-pink-500"></i>
+                            <h2 class="text-xl font-black uppercase text-pink-500 italic tracking-tighter font-display">PRONTO!</h2>
+                        </div>
+                        <div class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[8px] font-black uppercase tracking-widest text-gray-500">
+                            Prompt Gerado
+                        </div>
+                    </div>
+                    
+                    <textarea 
+                        id="prompt-result" 
+                        class="w-full h-[320px] bg-black/40 border border-white/5 rounded-2xl p-4 text-[10px] font-mono text-gray-400 outline-none focus:border-pink-500/30 resize-none leading-relaxed transition-all shadow-inner"
+                    ></textarea>
+                    
+                    <p class="text-[8px] text-center text-gray-600 font-bold uppercase tracking-widest">
+                        Pode editar o texto acima se precisar
+                    </p>
+
+                    <div class="flex flex-col gap-2">
+                        <!-- Copy prompt button -->
+                        <button 
+                            id="copy-btn"
+                            onclick="copiarParaClipped()"
+                            class="w-full py-5 rounded-2xl flex items-center justify-center gap-2 font-black text-[12px] uppercase tracking-tighter transition-all shadow-xl shadow-black/20 bg-white text-black hover:bg-gray-200"
+                        >
+                            <i data-lucide="copy" class="w-5 h-5"></i>
+                            <span id="copy-btn-text">Copiar para a IA</span>
+                        </button>
+                        
+                        <!-- AI Tool Links layout matching the React dashboard -->
+                        <div class="grid grid-cols-3 gap-2 mt-2">
+                            <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noreferrer" class="flex flex-col items-center justify-center p-3 rounded-xl bg-blue-600/10 border border-blue-500/20 text-blue-400 hover:bg-blue-600/20 transition-all text-center group">
+                                <i data-lucide="external-link" class="w-4 h-4 mb-2 group-hover:scale-110 transition-transform"></i>
+                                <span class="text-[8px] font-black uppercase tracking-widest leading-none">Flow Site</span>
+                            </a>
+                            <button 
+                                onclick="handleOpenFlowApp()"
+                                class="flex flex-col items-center justify-center p-3 rounded-xl bg-pink-600/10 border border-pink-500/20 text-pink-400 hover:bg-pink-600/20 transition-all text-center group cursor-pointer"
+                            >
+                                <i data-lucide="smartphone" class="w-4 h-4 mb-2 text-pink-500 group-hover:scale-110 transition-transform"></i>
+                                <span class="text-[8px] font-black uppercase tracking-widest leading-none">Flow Beta</span>
+                            </button>
+                            <a href="https://chatgpt.com/?model=gpt-4o" target="_blank" rel="noreferrer" class="flex flex-col items-center justify-center p-3 rounded-xl bg-emerald-600/10 border border-emerald-500/20 text-emerald-400 hover:bg-emerald-600/20 transition-all text-center group">
+                                <i data-lucide="external-link" class="w-4 h-4 mb-2 group-hover:scale-110 transition-transform"></i>
+                                <span class="text-[8px] font-black uppercase tracking-widest leading-none">ChatGPT</span>
+                            </a>
+                        </div>
+
+                        <button 
+                            onclick="limparForm()"
+                            class="w-full py-3 bg-red-500/10 hover:bg-red-500/20 text-red-500 font-black rounded-xl text-[10px] uppercase tracking-widest transition-colors mt-2"
+                        >
+                            Novo Projeto
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer Area -->
+        <footer class="py-6 text-center shrink-0">
+            <div class="flex justify-center gap-6 text-gray-600 mb-4">
+                <i data-lucide="smartphone" class="w-4 h-4 opacity-40 hover:text-pink-500 transition-colors"></i>
+                <i data-lucide="layers" class="w-4 h-4 opacity-40 hover:text-pink-500 transition-colors"></i>
+                <i data-lucide="layout" class="w-4 h-4 opacity-40 hover:text-pink-500 transition-colors"></i>
+                <i data-lucide="heart" class="w-4 h-4 opacity-40 hover:text-pink-500 transition-colors"></i>
+                <i data-lucide="palette" class="w-4 h-4 opacity-40 hover:text-pink-500 transition-colors"></i>
+            </div>
+            <p class="text-[8px] font-black uppercase tracking-[1em] text-white/5 leading-none mb-2">Banner Pro Studio</p>
+            <div class="flex items-center justify-center gap-1 opacity-20">
+                <div class="h-px w-8 bg-white/50"></div>
+                <div class="w-1 h-1 rounded-full bg-white/50"></div>
+                <div class="h-px w-8 bg-white/50"></div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Installer Alert Dynamic Modal (Whisk Fallback) -->
+    <div id="install-alert-modal" class="hidden fixed inset-0 bg-[#080814]/90 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-[#1d1d36] border border-white/5 w-full max-w-sm rounded-[2rem] p-6 text-center space-y-6 shadow-2xl animate-fade-in">
+            <div class="mx-auto bg-amber-500/10 border border-amber-500/20 text-amber-500 w-16 h-16 rounded-full flex items-center justify-center">
+                <i data-lucide="smartphone" class="w-8 h-8 animate-bounce"></i>
+            </div>
+
+            <div class="space-y-2">
+                <h3 class="text-lg font-black text-white uppercase italic tracking-tighter">Instalar Google Flow</h3>
+                <p class="text-xs text-gray-400 font-medium leading-relaxed">
+                    O aplicativo Google Flow Beta não está instalado no seu celular Android. Instale o aplicativo oficial pela Play Store para continuar.
+                </p>
+            </div>
+
+            <div class="space-y-3">
+                <a 
+                    href="https://play.google.com/store/apps/details?id=com.google.android.apps.labs.whisk"
+                    target="_blank"
+                    rel="noreferrer"
+                    onclick="closeInstallAlert()"
+                    class="w-full py-4 bg-gradient-to-r from-pink-500 to-blue-500 text-white font-black rounded-2xl flex items-center justify-center gap-2 text-xs font-black uppercase tracking-widest hover:scale-[1.02] transition-transform duration-250 cursor-pointer"
+                >
+                    <i data-lucide="smartphone" class="w-4 h-4"></i> Baixar na Play Store
+                </a>
+                
+                <button 
+                    onclick="closeInstallAlert()"
+                    class="w-full py-2.5 bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white font-black rounded-xl text-[10px] uppercase tracking-widest transition-colors cursor-pointer"
+                >
+                    Cancelar / Voltar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script & Logic -->
+    <script>
+        // Prompt Template base string
+        const TEMPLATE_BASE = `Crie uma imagem promocional profissional para redes sociais ({formato}), com aparência moderna, chamativa e de alta conversão.
+
+🔹 TIPO DE ESTABELECIMENTO:
+{tipo}
+A estética do banner e da logo deve ser inspirada nesse tipo de negócio.
+
+🔹 IMAGENS:
+- A PRIMEIRA imagem enviada deve ser usada como o PRODUTO PRINCIPAL.
+- A SEGUNDA imagem enviada deve ser usada como LOGO da marca.
+
+🔹 DESIGN:
+O design deve ser construído com base nas cores, estilo e identidade da logo.
+
+🔹 IDIOMA (OBRIGATÓRIO):
+Todo o texto presente na imagem deve estar 100% em português do Brasil.
+
+🔹 DESTAQUE DO PRODUTO:
+Iluminação realista, alta nitidez, leve sombra e destaque central.
+
+🔹 TEXTO PRINCIPAL:
+"{header}"
+"{produto}"
+"APENAS {oferta}"
+
+🔹 CONTATO:
+WhatsApp: {whatsapp}
+Instagram: {instagram}
+
+🔹 SUGESTÃO: "{sugestao}"
+{textoExtra}
+
+🔹 ESTILO: Alta qualidade, cores vibrantes, visual de impacto.`;
+
+        // Templates collections
+        const TEMPLATES_VENDAS = [
+            { id: "super", icon: "🔥", nome: "Super Oferta", content: TEMPLATE_BASE.replace("{header}", "SUPER OFERTA IMPERDÍVEL").replace("{sugestao}", "Corre que tá acabando!") },
+            { id: "relampago", icon: "⚡", nome: "Relâmpago", content: TEMPLATE_BASE.replace("{header}", "OFERTA RELÂMPAGO - SÓ HOJE!").replace("{sugestao}", "Aproveite agora!") },
+            { id: "queima", icon: "💥", nome: "Queima", content: TEMPLATE_BASE.replace("{header}", "QUEIMA DE ESTOQUE!").replace("{sugestao}", "Até 80% OFF!") },
+            { id: "ultimas", icon: "⏰", nome: "Últimas", content: TEMPLATE_BASE.replace("{header}", "ÚLTIMAS UNIDADES!").replace("{sugestao}", "Não fique sem!") },
+            { id: "combo", icon: "🎁", nome: "Combo", content: TEMPLATE_BASE.replace("{header}", "COMBO IMPERDÍVEL").replace("{sugestao}", "Melhor custo-benefício!") },
+            { id: "frete", icon: "🚚", nome: "Frete Grátis", content: TEMPLATE_BASE.replace("{header}", "FRETE GRÁTIS").replace("{sugestao}", "Para toda a região!") },
+            { id: "mega", icon: "💰", nome: "Mega Desconto", content: TEMPLATE_BASE.replace("{header}", "MEGA DESCONTO").replace("{sugestao}", "Preços nunca vistos!") },
+            { id: "lancamento", icon: "🌟", nome: "Lançamento", content: TEMPLATE_BASE.replace("{header}", "LANÇAMENTO ESPECIAL").replace("{sugestao}", "Novidade exclusiva!") },
+            { id: "exclusivo", icon: "⭐", nome: "Exclusivo", content: TEMPLATE_BASE.replace("{header}", "DESCONTO EXCLUSIVO").replace("{sugestao}", "Só para seguidores!") },
+            { id: "fimmes", icon: "📆", nome: "Fim de Mês", content: TEMPLATE_BASE.replace("{header}", "PROMOÇÃO FIM DE MÊS").replace("{sugestao}", "A economia que você precisava!") },
+            { id: "brinde", icon: "🎁", nome: "Brinde", content: TEMPLATE_BASE.replace("{header}", "GANHE UM BRINDE").replace("{sugestao}", "Nas compras acima de R$ 100!") },
+            { id: "sorteio", icon: "🎟️", nome: "Sorteio", content: TEMPLATE_BASE.replace("{header}", "SORTEIO ESPECIAL").replace("{sugestao}", "Participe e concorra!") },
+            { id: "blackfriday", icon: "🖤", nome: "Black Friday", content: TEMPLATE_BASE.replace("{header}", "BLACK FRIDAY IMPERDÍVEL").replace("{sugestao}", "O menor preço do ano!") },
+            { id: "diadasmaes", icon: "❤️", nome: "Dia das Mães", content: TEMPLATE_BASE.replace("{header}", "ESPECIAL DIA DAS MÃES").replace("{sugestao}", "Presenteie quem você ama!") },
+            { id: "namorados", icon: "💘", nome: "Namorados", content: TEMPLATE_BASE.replace("{header}", "DIADOS DOS NAMORADOS").replace("{sugestao}", "Surpreenda seu amor!") },
+            { id: "natal", icon: "🎄", nome: "Natal", content: TEMPLATE_BASE.replace("{header}", "O NATAL CHEGOU!").replace("{sugestao}", "Ofertas mágicas para você!") }
+        ];
+
+        const TEMPLATES_MODA = [
+            { id: "colecao", icon: "👗", nome: "Coleção", content: TEMPLATE_BASE.replace("{header}", "NOVA COLEÇÃO DISPONÍVEL").replace("{sugestao}", "Tendências que você vai amar!") },
+            { id: "look", icon: "👠", nome: "Look", content: TEMPLATE_BASE.replace("{header}", "LOOK DO DIA").replace("{sugestao}", "Sinta-se incrível!") },
+            { id: "acessorios", icon: "👜", nome: "Acessórios", content: TEMPLATE_BASE.replace("{header}", "ACESSÓRIOS PREMIUM").replace("{sugestao}", "O detalhe que faz a diferença!") },
+            { id: "liquida", icon: "🏷️", nome: "Liquida", content: TEMPLATE_BASE.replace("{header}", "LIQUIDAÇÃO DE ESTAÇÃO").replace("{sugestao}", "Preços que cabem no bolso!") },
+            { id: "estilo", icon: "✨", nome: "Estilo", content: TEMPLATE_BASE.replace("{header}", "ESTILO E CONFORTO").replace("{sugestao}", "Para todos os momentos!") },
+            { id: "infantil", icon: "🧸", nome: "Infantil", content: TEMPLATE_BASE.replace("{header}", "MODA INFANTIL").replace("{sugestao}", "Estilo para os pequenos!") },
+            { id: "praia", icon: "🏖️", nome: "Praia", content: TEMPLATE_BASE.replace("{header}", "MODA PRAIA").replace("{sugestao}", "Arrase no verão!") },
+            { id: "fitness", icon: "💪", nome: "Fitness", content: TEMPLATE_BASE.replace("{header}", "MODA FITNESS").replace("{sugestao}", "Treine com estilo!") },
+            { id: "calcados", icon: "👟", nome: "Calçados", content: TEMPLATE_BASE.replace("{header}", "CALÇADOS E TÊNIS").replace("{sugestao}", "Conforto em cada passo!") }
+        ];
+
+        const TEMPLATES_BELEZA = [
+            { id: "corte", icon: "✂️", nome: "Corte", content: TEMPLATE_BASE.replace("{header}", "PROMOÇÃO CORTE DE CABELO").replace("{sugestao}", "Agende seu novo visual!") },
+            { id: "sobrancelha", icon: "👁️", nome: "Sobrancelha", content: TEMPLATE_BASE.replace("{header}", "DESIGN DE SOBRANCELHA").replace("{sugestao}", "Realce seu olhar!") },
+            { id: "barba", icon: "🧔", nome: "Barba", content: TEMPLATE_BASE.replace("{header}", "BARBA + CABELO").replace("{sugestao}", "Trato de mestre!") },
+            { id: "manicure", icon: "💅", nome: "Manicure", content: TEMPLATE_BASE.replace("{header}", "MANICURE + PEDICURE").replace("{sugestao}", "Você merece esse cuidado!") },
+            { id: "agendamento", icon: "📅", nome: "Agendar", content: TEMPLATE_BASE.replace("{header}", "AGENDE SEU HORÁRIO").replace("{sugestao}", "Vagas limitadas!") },
+            { id: "estetica", icon: "✨", nome: "Estética", content: TEMPLATE_BASE.replace("{header}", "PROCEDIMENTOS ESTÉTICOS").replace("{sugestao}", "Sua melhor versão!") },
+            { id: "maquiagem", icon: "💄", nome: "Make", content: TEMPLATE_BASE.replace("{header}", "MAQUIAGEM PROFISSIONAL").replace("{sugestao}", "Para brilhar em qualquer evento!") },
+            { id: "spa", icon: "💆‍♀️", nome: "Spa", content: TEMPLATE_BASE.replace("{header}", "MASSAGEM E RELAXAMENTO").replace("{sugestao}", "Seu momento de paz!") },
+            { id: "pele", icon: "🧴", nome: "Pele", content: TEMPLATE_BASE.replace("{header}", "LIMPEZA DE PELE").replace("{sugestao}", "Sinta sua pele renovada!") },
+            { id: "sobrancelha_realce", icon: "👁️", nome: "Cílios", content: TEMPLATE_BASE.replace("{header}", "EXTENSÃO DE CÍLIOS").replace("{sugestao}", "Olhar marcante e poderoso!") },
+            { id: "depilacao", icon: "⚡", nome: "Depilação", content: TEMPLATE_BASE.replace("{header}", "DEPILAÇÃO A LASER").replace("{sugestao}", "Adeus aos pelos!") }
+        ];
+
+        const TEMPLATES_SERVICOS = [
+            { id: "limpeza", icon: "🧹", nome: "Limpeza", content: TEMPLATE_BASE.replace("{header}", "SERVIÇO DE LIMPEZA PROFISSIONAL").replace("{sugestao}", "Sua casa brilhando como nova!") },
+            { id: "reforma", icon: "🛠️", nome: "Reformas", content: TEMPLATE_BASE.replace("{header}", "REFORMAS E MANUTENÇÃO").replace("{sugestao}", "Qualidade e confiança em cada detalhe!") },
+            { id: "consultoria", icon: "📊", nome: "Consultoria", content: TEMPLATE_BASE.replace("{header}", "CONSULTORIA ESPECIALIZADA").replace("{sugestao}", "Impulsionamos os seus resultados!") },
+            { id: "aula", icon: "📚", nome: "Aulas", content: TEMPLATE_BASE.replace("{header}", "AULAS E CURSOS").replace("{sugestao}", "Invista no seu futuro hoje!") },
+            { id: "ti", icon: "💻", nome: "TI / Suporte", content: TEMPLATE_BASE.replace("{header}", "SUPORTE TECNOLÓGICO").replace("{sugestao}", "Soluções rápidas e eficientes!") },
+            { id: "fotografia", icon: "📸", nome: "Fotografia", content: TEMPLATE_BASE.replace("{header}", "ENSAIO FOTOGRÁFICO").replace("{sugestao}", "Eternizando os seus melhores momentos!") },
+            { id: "transporte", icon: "📦", nome: "Mudanças", content: TEMPLATE_BASE.replace("{header}", "MUDANÇAS E FRETES").replace("{sugestao}", "Transporte seguro e pontual!") },
+            { id: "pet", icon: "🐈", nome: "Pet Care", content: TEMPLATE_BASE.replace("{header}", "CUIDADOS COM SEU PET").replace("{sugestao}", "Carinho e atenção que ele merece!") },
+            { id: "pintor", icon: "🎨", nome: "Pintura", content: TEMPLATE_BASE.replace("{header}", "PINTURA RESIDENCIAL").replace("{sugestao}", "Dê uma nova col à sua casa!") },
+            { id: "eletricista", icon: "⚡", nome: "Eletricista", content: TEMPLATE_BASE.replace("{header}", "SERVIÇOS ELÉTRICOS").replace("{sugestao}", "Segurança e qualidade sempre!") },
+            { id: "encanador", icon: "🚰", nome: "Encanador", content: TEMPLATE_BASE.replace("{header}", "REPAROS HIDRÁULICOS").replace("{sugestao}", "Rapidez e eficiência no conserto!") },
+            { id: "mecanico", icon: "🔧", nome: "Mecânico", content: TEMPLATE_BASE.replace("{header}", "MECÂNICA EM GERAL").replace("{sugestao}", "Seu carro em boas mãos!") }
+        ];
+
+        const TEMPLATES_ALIMENTACAO = [
+            { id: "espetaria", icon: "🍢", nome: "Espetinho", content: TEMPLATE_BASE.replace("{header}", "ESPETINHOS NA BRASA").replace("{sugestao}", "O sabor que vicia!") },
+            { id: "hamburguer", icon: "🍔", nome: "Hambúrguer", content: TEMPLATE_BASE.replace("{header}", "HAMBÚRGUER ARTESANAL").replace("{sugestao}", "Venha provar o melhor!") },
+            { id: "lanchonete", icon: "🍟", nome: "Lanche", content: TEMPLATE_BASE.replace("{header}", "LANCHE RÁPIDO").replace("{sugestao}", "Matança de fome garantida!") },
+            { id: "pizza", icon: "🍕", nome: "Pizza", content: TEMPLATE_BASE.replace("{header}", "PIZZA NO FORNO").replace("{sugestao}", "Tradição e sabor!") },
+            { id: "suco", icon: "🥤", nome: "Suco", content: TEMPLATE_BASE.replace("{header}", "SUCOS NATURAIS").replace("{sugestao}", "Refresque seu dia!") },
+            { id: "doce", icon: "🎂", nome: "Confeitaria", content: TEMPLATE_BASE.replace("{header}", "DOCES E BOLOS").replace("{sugestao}", "Um toque de doçura na sua vida!") },
+            { id: "sushi", icon: "🍣", nome: "Sushi", content: TEMPLATE_BASE.replace("{header}", "CULINÁRIA JAPONESA").replace("{sugestao}", "O melhor do mar para você!") },
+            { id: "acai", icon: "🥣", nome: "Açaí", content: TEMPLATE_BASE.replace("{header}", "AÇAÍ REFRESCANTE").replace("{sugestao}", "Energia pura no seu dia!") },
+            { id: "marmita", icon: "🍱", nome: "Marmitex", content: TEMPLATE_BASE.replace("{header}", "MARMITA CASEIRA").replace("{sugestao}", "Sabor de casa todo dia!") },
+            { id: "pastel", icon: "🥟", nome: "Pastelaria", content: TEMPLATE_BASE.replace("{header}", "PASTELARIA CROCANTE").replace("{sugestao}", "Aquele sabor inconfundível!") },
+            { id: "cafe", icon: "☕", nome: "Cafeteria", content: TEMPLATE_BASE.replace("{header}", "CAFETERIA GOURMET").replace("{sugestao}", "O melhor café da cidade!") },
+            { id: "adega", icon: "🍷", nome: "Adega", content: TEMPLATE_BASE.replace("{header}", "ADEGA E BEBIDAS").replace("{sugestao}", "As melhores marcas estão aqui!") }
+        ];
+
+        const TEMPLATES_AUTO = [
+            { id: "lavajato", icon: "🚿", nome: "Lava Jato", content: TEMPLATE_BASE.replace("{header}", "ESTÉTICA AUTOMOTIVA").replace("{sugestao}", "Seu carro brilhando como novo!") },
+            { id: "oleo", icon: "🛢️", nome: "Troca de Óleo", content: TEMPLATE_BASE.replace("{header}", "TROCA DE ÓLEO").replace("{sugestao}", "Mantenha seu motor protegido!") },
+            { id: "venda_auto", icon: "🚗", nome: "Venda", content: TEMPLATE_BASE.replace("{header}", "VEÍCULO À VENDA").replace("{sugestao}", "A oportunidade que você buscava!") },
+            { id: "alinhamento", icon: "⚖️", nome: "Alinhamento", content: TEMPLATE_BASE.replace("{header}", "ALINHAMENTO E BALANCEAMENTO").replace("{sugestao}", "Segurança e estabilidade no dirigir!") }
+        ];
+
+        const TEMPLATES_FITNESS = [
+            { id: "academia", icon: "🏋️‍♂️", nome: "Academia", content: TEMPLATE_BASE.replace("{header}", "FOCO NO TREINO!").replace("{sugestao}", "Sua saúde é o melhor investimento!") },
+            { id: "personal", icon: "🏃‍♂️", nome: "Personal", content: TEMPLATE_BASE.replace("{header}", "TREINAMENTO INDIVIDUALIZADO").replace("{sugestao}", "Chegue ao seu objetivo mais rápido!") },
+            { id: "suplementos", icon: "💊", nome: "Suplementos", content: TEMPLATE_BASE.replace("{header}", "SUPLEMENTAÇÃO PREMIUM").replace("{sugestao}", "Potencialize seus resultados!") },
+            { id: "crossfit", icon: "🆒", nome: "Crossfit", content: TEMPLATE_BASE.replace("{header}", "SUPERE SEUS LIMITES").replace("{sugestao}", "Venha fazer parte da nossa box!") }
+        ];
+
+        const NICHOS = [
+            { id: "vendas", icon: "dollar-sign", nome: "VENDAS", templates: TEMPLATES_VENDAS },
+            { id: "moda", icon: "shirt", nome: "MODA", templates: TEMPLATES_MODA },
+            { id: "servicos", icon: "wrench", nome: "SERVIÇOS", templates: TEMPLATES_SERVICOS },
+            { id: "beleza", icon: "scissors", nome: "BELEZA", templates: TEMPLATES_BELEZA },
+            { id: "alimentacao", icon: "utensils", nome: "ALIMENTAÇÃO", templates: TEMPLATES_ALIMENTACAO },
+            { id: "auto", icon: "car", nome: "AUTOMOTIVO", templates: TEMPLATES_AUTO },
+            { id: "fitness", icon: "dumbbell", nome: "FITNESS", templates: TEMPLATES_FITNESS },
+        ];
+
+        // App States in memory
+        let currentStep = 1;
+        let selectedNichoId = "vendas";
+        let activeTemplate = TEMPLATES_VENDAS[0];
+        let capturedPhotoUrl = null;
+
+        // On document load initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            // Render Niche navigation
+            renderNicheTabs();
+            // Render active templates
+            renderTemplates();
+            // Load Lucide icons
+            lucide.createIcons();
+            
+            // Check Query Fallbacks if necessary
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('flow_not_installed') === 'true') {
+                showInstallAlert();
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        });
+
+        // Dynamic niche rendering
+        function renderNicheTabs() {
+            const container = document.getElementById('niche-tabs');
+            container.innerHTML = '';
+            
+            NICHOS.forEach(nicho => {
+                const button = document.createElement('button');
+                button.className = `px-4 py-2 rounded-xl font-black text-[10px] tracking-widest transition-all flex items-center gap-2 ${
+                    nicho.id === selectedNichoId 
+                    ? 'bg-amber-500 text-black shadow-lg shadow-amber-500/20' 
+                    : 'bg-white/5 text-gray-500 border border-white/5'
+                }`;
+                button.onclick = () => selectNicho(nicho.id);
+                button.innerHTML = `<i data-lucide="${nicho.icon}" class="w-3 h-3"></i> ${nicho.nome}`;
+                container.appendChild(button);
+            });
+            lucide.createIcons();
+        }
+
+        // Handle niche switch
+        function selectNicho(nichoId) {
+            selectedNichoId = nichoId;
+            const targetNicho = NICHOS.find(n => n.id === nichoId);
+            activeTemplate = targetNicho.templates[0];
+            
+            renderNicheTabs();
+            renderTemplates();
+        }
+
+        // Render template grid
+        function renderTemplates() {
+            const container = document.getElementById('template-grid');
+            container.innerHTML = '';
+            
+            const targetNicho = NICHOS.find(n => n.id === selectedNichoId);
+            
+            targetNicho.templates.forEach(t => {
+                const button = document.createElement('button');
+                button.className = `relative p-4 rounded-2xl border-2 transition-all group overflow-hidden ${
+                    activeTemplate.id === t.id ? 'border-pink-500 bg-pink-500/10' : 'border-transparent bg-white/5'
+                }`;
+                button.onclick = () => {
+                    activeTemplate = t;
+                    renderTemplates();
+                };
+                button.innerHTML = `
+                    <div class="relative z-10 text-3xl mb-1 group-hover:scale-125 transition-transform">${t.icon}</div>
+                    <div class="relative z-10 text-[10px] font-black uppercase tracking-widest ${
+                        activeTemplate.id === t.id ? 'text-pink-500' : 'text-gray-400'
+                    }">
+                        ${t.nome}
+                    </div>
+                `;
+                container.appendChild(button);
+            });
+        }
+
+        // Step Navigation control
+        function goToStep(step) {
+            currentStep = step;
+            
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('step-4').classList.add('hidden');
+            
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // File Capture upload logic
+        function handleCapture(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onloadend = () => {
+                    capturedPhotoUrl = reader.result;
+                    document.getElementById('capture-preview').src = capturedPhotoUrl;
+                    document.getElementById('capture-area').classList.add('hidden');
+                    document.getElementById('preview-area').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Clear captured photo
+        function removerFoto() {
+            capturedPhotoUrl = null;
+            document.getElementById('capture-preview').src = '';
+            document.getElementById('capture-area').classList.remove('hidden');
+            document.getElementById('preview-area').classList.add('hidden');
+        }
+
+        // Clear entire wizard state
+        function limparForm() {
+            capturedPhotoUrl = null;
+            removerFoto();
+            document.getElementById('input-tipo').value = '';
+            document.getElementById('input-produto').value = '';
+            document.getElementById('input-oferta').value = '';
+            document.getElementById('input-whatsapp').value = '';
+            document.getElementById('input-instagram').value = '';
+            document.getElementById('input-formato').value = '9:16 (Stories)';
+            document.getElementById('input-extra').value = '';
+            document.getElementById('prompt-result').value = '';
+            
+            goToStep(1);
+        }
+
+        // Final Prompt generator compiler
+        function gerarPrompt() {
+            const tipo = document.getElementById('input-tipo').value || 'Estabelecimento';
+            const produto = document.getElementById('input-produto').value || 'Produto';
+            const oferta = document.getElementById('input-oferta').value || 'Oferta';
+            const whatsapp = document.getElementById('input-whatsapp').value || 'N/A';
+            const instagram = document.getElementById('input-instagram').value || 'N/A';
+            const formato = document.getElementById('input-formato').value;
+            const extraText = document.getElementById('input-extra').value;
+            
+            const extra = extraText ? `\n\n🔹 SUGESTÃO / TEXTO EXTRA:\n${extraText}` : '';
+            
+            let finalPrompt = activeTemplate.content;
+            finalPrompt = finalPrompt
+                .replace(/{tipo}/g, tipo)
+                .replace(/{produto}/g, produto)
+                .replace(/{oferta}/g, oferta)
+                .replace(/{whatsapp}/g, whatsapp)
+                .replace(/{instagram}/g, instagram)
+                .replace(/{formato}/g, formato)
+                .replace(/{textoExtra}/g, extra);
+            
+            document.getElementById('prompt-result').value = finalPrompt;
+            goToStep(4);
+        }
+
+        // Copy to system clipboard action
+        function copiarParaClipped() {
+            const promptValue = document.getElementById('prompt-result').value;
+            navigator.clipboard.writeText(promptValue).then(() => {
+                const btn = document.getElementById('copy-btn');
+                const btnText = document.getElementById('copy-btn-text');
+                
+                btn.className = "w-full py-5 rounded-2xl flex items-center justify-center gap-2 font-black text-[12px] uppercase tracking-tighter transition-all shadow-xl shadow-black/20 bg-emerald-500 text-black";
+                btnText.textContent = "Prompt Copiado!";
+                btn.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5"></i> Prompt Copiado!`;
+                lucide.createIcons();
+                
+                setTimeout(() => {
+                    btn.className = "w-full py-5 rounded-2xl flex items-center justify-center gap-2 font-black text-[12px] uppercase tracking-tighter transition-all shadow-xl shadow-black/20 bg-white text-black hover:bg-gray-200";
+                    btnText.textContent = "Copiar para a IA";
+                    btn.innerHTML = `<i data-lucide="copy" class="w-5 h-5"></i> Copiar para a IA`;
+                    lucide.createIcons();
+                }, 2000);
+            });
+        }
+
+        // Deep App Launch Mechanism matching React perfectly
+        function handleOpenFlowApp() {
+            const ua = navigator.userAgent.toLowerCase();
+            const isAndroid = ua.includes('android');
+
+            if (!isAndroid) {
+                showInstallAlert();
+                return;
+            }
+
+            const start = Date.now();
+            const timer = setTimeout(() => {
+                if (!document.hidden && (Date.now() - start < 3500)) {
+                    showInstallAlert();
+                }
+            }, 2500);
+
+            const handleVisibilityChange = () => {
+                if (document.hidden) {
+                    clearTimeout(timer);
+                }
+            };
+
+            const handleBlur = () => {
+                clearTimeout(timer);
+            };
+
+            document.addEventListener('visibilitychange', handleVisibilityChange);
+            window.addEventListener('blur', handleBlur);
+
+            // Trigger Launch deep-link intent
+            window.location.href = 'intent://#Intent;package=com.google.android.apps.labs.whisk;end;';
+
+            setTimeout(() => {
+                document.removeEventListener('visibilitychange', handleVisibilityChange);
+                window.removeEventListener('blur', handleBlur);
+            }, 5000);
+        }
+
+        // Alert modals controls
+        function showInstallAlert() {
+            document.getElementById('install-alert-modal').classList.remove('hidden');
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                clearTimeout(timer);
+            }
+        });
+
+        function closeInstallAlert() {
+            document.getElementById('install-alert-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
